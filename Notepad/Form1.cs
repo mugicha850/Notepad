@@ -7,6 +7,7 @@ namespace Notepad
             InitializeComponent();
         }
 
+<<<<<<< HEAD
         private bool IsComfirmation()
         {
             if (NotepadTextBox.Modified == true)
@@ -107,6 +108,11 @@ namespace Notepad
             {
                 Text = "*" + Text;
             }
+=======
+        private void NewToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+>>>>>>> 3027c5cd9af50544a0a9ca3dec507e77c061db08
         }
     }
 }

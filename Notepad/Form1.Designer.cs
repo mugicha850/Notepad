@@ -50,9 +50,11 @@
             NotepadTextBox.TabIndex = 0;
             NotepadTextBox.WordWrap = false;
             NotepadTextBox.ModifiedChanged += NotepadTextBox_ModifiedChanged;
-            // 
-            // NotepadMenuStrip
-            // 
+            NotepadTextBox.Location = new Point(0, 357);
+            NotepadTextBox.Multiline = true;
+            NotepadTextBox.Name = "NotepadTextBox";
+            NotepadTextBox.Size = new Size(800, 95);
+            NotepadTextBox.TabIndex = 0;
             NotepadMenuStrip.Items.AddRange(new ToolStripItem[] { ファイルToolStripMenuItem });
             NotepadMenuStrip.Location = new Point(0, 0);
             NotepadMenuStrip.Name = "NotepadMenuStrip";
@@ -70,7 +72,7 @@
             // NewToolStripMenuItem
             // 
             NewToolStripMenuItem.Name = "NewToolStripMenuItem";
-            NewToolStripMenuItem.Size = new Size(122, 22);
+            NewToolStripMenuItem.Size = new Size(180, 22);
             NewToolStripMenuItem.Text = "新規作成";
             NewToolStripMenuItem.Click += NewToolStripMenuItem_Click;
             // 
