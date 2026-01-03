@@ -21,7 +21,9 @@ namespace Notepad
                     {
                         return true;
                     }
-                } else if (result == DialogResult.Cancel) {
+                }
+                else if (result == DialogResult.Cancel)
+                {
                     return false;
                 }
             }
@@ -106,6 +108,15 @@ namespace Notepad
             if (NotepadTextBox.Modified == true)
             {
                 Text = "*" + Text;
+            }
+        }
+
+        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            bool result = IsComfirmation();
+            if (result == false)
+            {
+                e.Cancel = true;
             }
         }
     }
