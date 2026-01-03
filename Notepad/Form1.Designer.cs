@@ -41,11 +41,15 @@
             // 
             // NotepadTextBox
             // 
-            NotepadTextBox.Location = new Point(0, 357);
+            NotepadTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            NotepadTextBox.Location = new Point(0, 27);
             NotepadTextBox.Multiline = true;
             NotepadTextBox.Name = "NotepadTextBox";
-            NotepadTextBox.Size = new Size(800, 95);
+            NotepadTextBox.ScrollBars = ScrollBars.Both;
+            NotepadTextBox.Size = new Size(800, 425);
             NotepadTextBox.TabIndex = 0;
+            NotepadTextBox.WordWrap = false;
+            NotepadTextBox.ModifiedChanged += NotepadTextBox_ModifiedChanged;
             // 
             // NotepadMenuStrip
             // 
@@ -66,25 +70,33 @@
             // NewToolStripMenuItem
             // 
             NewToolStripMenuItem.Name = "NewToolStripMenuItem";
-            NewToolStripMenuItem.Size = new Size(180, 22);
+            NewToolStripMenuItem.Size = new Size(122, 22);
             NewToolStripMenuItem.Text = "新規作成";
             NewToolStripMenuItem.Click += NewToolStripMenuItem_Click;
             // 
             // ReadToolStripMenuItem
             // 
             ReadToolStripMenuItem.Name = "ReadToolStripMenuItem";
-            ReadToolStripMenuItem.Size = new Size(180, 22);
+            ReadToolStripMenuItem.Size = new Size(122, 22);
             ReadToolStripMenuItem.Text = "読み込み";
+            ReadToolStripMenuItem.Click += ReadToolStripMenuItem_Click;
             // 
             // SaveToolStripMenuItem
             // 
             SaveToolStripMenuItem.Name = "SaveToolStripMenuItem";
-            SaveToolStripMenuItem.Size = new Size(180, 22);
+            SaveToolStripMenuItem.Size = new Size(122, 22);
             SaveToolStripMenuItem.Text = "保存";
+            SaveToolStripMenuItem.Click += SaveToolStripMenuItem_Click;
+            // 
+            // NotepadSaveFileDialog
+            // 
+            NotepadSaveFileDialog.Filter = "テキストファイル|*.txt|すべてのファイル|*.*";
+            NotepadSaveFileDialog.FileOk += NotepadSaveFileDialog_FileOk;
             // 
             // NotepadOpenFileDialog
             // 
             NotepadOpenFileDialog.FileName = "openFileDialog1";
+            NotepadOpenFileDialog.FileOk += NotepadOpenFileDialog_FileOk;
             // 
             // Form1
             // 
@@ -95,7 +107,7 @@
             Controls.Add(NotepadMenuStrip);
             MainMenuStrip = NotepadMenuStrip;
             Name = "Form1";
-            Text = "メモ帳";
+            Text = "無題 - Notepad";
             NotepadMenuStrip.ResumeLayout(false);
             NotepadMenuStrip.PerformLayout();
             ResumeLayout(false);
